@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ganesh Ghorpade | Full Stack Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Ganesh Ramesh Ghorpade, B.Sc. IT student, aspiring web and full stack developer." />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Apply saved theme before paint (avoids flash) -->
+  <script>
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light') document.documentElement.classList.remove('dark');
+    } catch (e) {}
+  </script>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --fg: #0f172a;
+      --muted: #475569;
+      --card: rgba(255, 255, 255, 0.7);
+      --card-border: rgba(15, 23, 42, 0.10);
+      --nav: rgba(248, 250, 252, 0.75);
+      --accent: #059669;
+      --accent2: #0891b2;
+      --glow1: rgba(16, 185, 129, 0.18);
+      --glow2: rgba(6, 182, 212, 0.16);
+      --pill-bg: rgba(15, 23, 42, 0.05);
+    }
+    .dark {
+      --bg: #09090b;
+      --fg: #f4f4f5;
+      --muted: #a1a1aa;
+      --card: rgba(24, 24, 27, 0.55);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --nav: rgba(9, 9, 11, 0.6);
+      --accent: #34d399;
+      --accent2: #22d3ee;
+      --glow1: rgba(16, 185, 129, 0.16);
+      --glow2: rgba(6, 182, 212, 0.14);
+      --pill-bg: rgba(255, 255, 255, 0.05);
+    }
+
+    html { scroll-padding-top: 5rem; background: var(--bg); }
+    body {
+      position: relative;
+      isolation: isolate;
+      background: transparent;
+      color: var(--fg);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    #scrollAnimation {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      width: 100vw;
+      height: 100vh;
+      opacity: .42;
+      pointer-events: none;
+    }
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+
+    /* Background glow blobs + subtle grid */
+    .bg-decor { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .bg-decor::before, .bg-decor::after {
+      content: ""; position: absolute; border-radius: 9999px; filter: blur(110px);
+    }
+    .bg-decor::before { width: 36rem; height: 36rem; top: -10rem; left: -10rem; background: var(--glow1); }
+    .bg-decor::after { width: 34rem; height: 34rem; bottom: -12rem; right: -8rem; background: var(--glow2); }
+    .grid-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--card-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--card-border) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%);
+      opacity: .5;
+    }
+
+    /* Glass card */
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 1.25rem;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .glass-hover:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      box-shadow: 0 18px 40px -18px var(--glow1), 0 0 0 1px color-mix(in srgb, var(--accent) 15%, transparent);
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* Pills */
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem; line-height: 1;
+      padding: .45rem .7rem; border-radius: 9999px;
+      background: var(--pill-bg); border: 1px solid var(--card-border);
+      transition: border-color .2s ease, color .2s ease, transform .2s ease;
+      white-space: nowrap;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      min-height: 44px; padding: .65rem 1.3rem; border-radius: .85rem;
+      font-weight: 600; font-size: .9rem; cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(120deg, #10b981, #06b6d4); color: #04120d; border: 0;
+      box-shadow: 0 10px 30px -10px rgba(16, 185, 129, .55);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(16, 185, 129, .7); }
+    .btn-ghost { border: 1px solid var(--card-border); background: var(--card); color: var(--fg); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .btn-sm { min-height: 40px; padding: .5rem 1rem; font-size: .8rem; }
+    .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; pointer-events: none; border-style: dashed; }
+
+    /* Focus styles */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent2); outline-offset: 3px; border-radius: .6rem;
+    }
+
+    /* Nav links */
+    .nav-link { position: relative; padding: .4rem .2rem; font-size: .875rem; font-weight: 500; color: var(--muted); transition: color .2s ease; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .25s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--fg); }
+    .nav-link.active::after, .nav-link:hover::after { width: 100%; }
+
+    /* Section label */
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+
+    /* Filters */
+    .filter-btn {
+      font-size: .85rem; font-weight: 500; padding: .55rem 1.1rem; min-height: 40px; border-radius: 9999px;
+      border: 1px solid var(--card-border); background: var(--card); color: var(--muted); cursor: pointer;
+      transition: all .2s ease;
+    }
+    .filter-btn:hover { color: var(--fg); border-color: var(--accent); }
+    .filter-btn.active { background: linear-gradient(120deg, #10b981, #06b6d4); color: #04120d; border-color: transparent; }
+
+    /* Project cards hide animation */
+    .project { transition: opacity .3s ease, transform .3s ease; }
+    .project.hidden-card { display: none; }
+
+    /* Icon bubble */
+    .icon-bubble {
+      width: 3rem; height: 3rem; border-radius: .9rem; display: grid; place-items: center;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent2) 18%, transparent));
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      color: var(--accent);
+    }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ""; position: absolute; left: .55rem; top: .5rem; bottom: .5rem; width: 2px;
+      background: linear-gradient(var(--accent), var(--accent2), transparent);
+    }
+    .tl-item { position: relative; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -2rem; top: 1.6rem; width: 1.15rem; height: 1.15rem; border-radius: 9999px;
+      background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 14px var(--glow1);
+    }
+
+    /* Code card */
+    .code-card { position: relative; animation: floaty 6s ease-in-out infinite; }
+    .code-card::before {
+      content: ""; position: absolute; inset: -1px; border-radius: 1.25rem; z-index: -1;
+      background: linear-gradient(135deg, rgba(16,185,129,.55), rgba(6,182,212,.45), transparent 60%);
+      filter: blur(18px); opacity: .55;
+    }
+    .code { font-family: 'JetBrains Mono', monospace; font-size: .82rem; line-height: 1.75; }
+    .tok-k { color: #c084fc; } .tok-v { color: #67e8f9; } .tok-p { color: #fcd34d; }
+    .tok-s { color: #6ee7b7; } .tok-c { color: #71717a; }
+    html:not(.dark) .tok-k { color: #7c3aed; } html:not(.dark) .tok-v { color: #0e7490; }
+    html:not(.dark) .tok-p { color: #b45309; } html:not(.dark) .tok-s { color: #047857; }
+    .cursor { display: inline-block; width: 8px; height: 1em; background: var(--accent); vertical-align: -2px; animation: blink 1s steps(2) infinite; }
+
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes pulseDot { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); } 100% { box-shadow: 0 0 0 10px rgba(52,211,153,0); } }
+    .live-dot { width: .55rem; height: .55rem; border-radius: 9999px; background: #34d399; animation: pulseDot 1.8s infinite; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* Toast */
+    #toast {
+      position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 24px); opacity: 0; pointer-events: none; z-index: 100;
+      padding: .8rem 1.2rem; border-radius: .9rem; font-size: .9rem; font-weight: 500;
+      background: var(--card); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      backdrop-filter: blur(14px); box-shadow: 0 16px 40px -12px rgba(0,0,0,.45);
+      transition: opacity .3s ease, transform .3s ease; display: flex; gap: .5rem; align-items: center;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Form */
+    .field {
+      width: 100%; padding: .8rem 1rem; border-radius: .85rem; font-size: .95rem;
+      background: var(--pill-bg); border: 1px solid var(--card-border); color: var(--fg);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .field::placeholder { color: var(--muted); opacity: .7; }
+    .field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow1); }
+    .field.invalid { border-color: #f87171; }
+    .err { color: #f87171; font-size: .78rem; margin-top: .3rem; min-height: 1rem; }
+
+    /* Back to top */
+    #toTop { opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .3s ease; }
+    #toTop.show { opacity: 1; pointer-events: auto; transform: none; }
+
+    ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+  <canvas id="scrollAnimation" aria-hidden="true"></canvas>
+  <a href="#home" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emerald-400 focus:text-black">Skip to content</a>
+
+  <div class="bg-decor" aria-hidden="true"><div class="grid-lines"></div></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300" style="background: var(--nav); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--card-border);">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="#home" class="flex items-center gap-2 font-bold tracking-tight text-lg">
+        <span class="icon-bubble !w-9 !h-9 !rounded-xl"><i data-lucide="terminal" class="w-4 h-4"></i></span>
+        <span>Ganesh <span class="gradient-text">Ghorpade</span></span>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-7">
+        <li><a class="nav-link" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#experience">Experience</a></li>
+        <li><a class="nav-link" href="#education">Education</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="btn btn-ghost !px-3" aria-label="Toggle dark and light mode">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+        </button>
+        <a href="GaneshGhorpade.pdf" download class="btn btn-primary btn-sm hidden sm:inline-flex">
+          <i data-lucide="download" class="w-4 h-4"></i> Download Resume
+        </a>
+        <button id="menuBtn" class="btn btn-ghost !px-3 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <i data-lucide="menu" class="w-5 h-5" id="menuIcon"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile dropdown -->
+    <div id="mobileMenu" class="lg:hidden hidden px-4 pb-5 pt-2" style="border-top: 1px solid var(--card-border);">
+      <ul class="flex flex-col gap-1">
+        <li><a class="mobile-link block px-3 py-3 rounded-xl hover:bg-white/5 font-medium" href="#home">Home</a></li>
+        <li><a class="mobile-link block px-3 py-3 rounded-xl hover:bg-white/5 font-medium" href="#projects">Projects</a></li>
+        <li><a class="mobile-link block px-3 py-3 rounded-xl hover:bg-white/5 font-medium" href="#skills">Skills</a></li>
+        <li><a class="mobile-link block px-3 py-3 rounded-xl hover:bg-white/5 font-medium" href="#experience">Experience</a></li>
+        <li><a class="mobile-link block px-3 py-3 rounded-xl hover:bg-white/5 font-medium" href="#education">Education</a></li>
+        <li><a class="mobile-link block px-3 py-3 rounded-xl hover:bg-white/5 font-medium" href="#contact">Contact</a></li>
+      </ul>
+      <a href="GaneshGhorpade.pdf" download class="btn btn-primary w-full mt-3 sm:hidden">
+        <i data-lucide="download" class="w-4 h-4"></i> Download Resume
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="home" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-14 items-center">
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 pill !text-[.72rem]">
+            <span class="live-dot"></span> Open to internships &amp; opportunities
+          </span>
+
+          <p class="eyebrow mt-7">Hi, I'm</p>
+          <h1 class="mt-2 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
+            Ganesh Ramesh <span class="gradient-text">Ghorpade</span>
+          </h1>
+          <p class="mt-4 font-mono text-sm sm:text-base accent">B.Sc. IT Student | Aspiring Web Developer | Full Stack Developer</p>
+
+          <h2 class="mt-7 text-2xl sm:text-3xl font-semibold tracking-tight leading-snug">
+            Turning Ideas Into <span class="gradient-text">Innovative Digital Solutions.</span>
+          </h2>
+
+          <p class="mt-6 muted leading-relaxed max-w-xl">
+            I am Ganesh Ramesh Ghorpade, a B.Sc. Information Technology student at Vidyalankar School of Information Technology (VSIT), University of Mumbai.
+          </p>
+          <p class="mt-3 muted leading-relaxed max-w-xl">
+            I am passionate about web development, full-stack application development, Python programming, artificial intelligence, and emerging technologies.
+          </p>
+          <p class="mt-3 muted leading-relaxed max-w-xl">
+            I enjoy building practical applications, solving real-world problems, and continuously improving my technical skills through hands-on projects and learning.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#projects" class="btn btn-primary"><i data-lucide="rocket" class="w-4 h-4"></i> Explore My Work</a>
+            <a href="GaneshGhorpade.pdf" download class="btn btn-ghost"><i data-lucide="file-down" class="w-4 h-4"></i> Download CV</a>
+          </div>
+
+          <div class="mt-8 flex items-center gap-3">
+            <a href="https://github.com/ganeshghorpade779-source" target="_blank" rel="noopener noreferrer" class="btn btn-ghost !px-3" aria-label="GitHub profile">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/ganesh-ghorpade-193a7234a" target="_blank" rel="noopener noreferrer" class="btn btn-ghost !px-3" aria-label="LinkedIn profile">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            </a>
+            <a href="mailto:ghorpadeganesh584@gmail.com" class="btn btn-ghost !px-3" aria-label="Send an email">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Animated developer code card -->
+        <div class="reveal" style="transition-delay:.15s">
+          <div class="code-card glass p-0 overflow-hidden max-w-lg mx-auto lg:ml-auto">
+            <div class="flex items-center gap-2 px-5 py-3" style="border-bottom:1px solid var(--card-border);">
+              <span class="w-3 h-3 rounded-full bg-red-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+              <span class="ml-3 font-mono text-xs muted">developer.js</span>
+            </div>
+<pre class="code p-5 sm:p-6 overflow-x-auto" aria-label="Developer profile code snippet"><code><span class="tok-k">const</span> <span class="tok-v">developer</span> = {
+  <span class="tok-p">name</span>: <span class="tok-s">"Ganesh Ghorpade"</span>,
+  <span class="tok-p">focus</span>: <span class="tok-s">"Web Development"</span>,
+  <span class="tok-p">learning</span>: [
+    <span class="tok-s">"MERN Stack"</span>,
+    <span class="tok-s">"Python &amp; ML"</span>,
+    <span class="tok-s">"Problem Solving"</span>
+  ],
+  <span class="tok-p">mindset</span>: <span class="tok-s">"Keep building"</span>
+};<span class="cursor ml-1"></span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal max-w-2xl">
+          <p class="eyebrow">// featured work</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="mt-3 muted">Hands-on projects across full stack development, machine learning, web, and core programming.</p>
+        </div>
+
+        <div class="reveal mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+          <button class="filter-btn" data-filter="web">Web</button>
+          <button class="filter-btn" data-filter="ai">AI / ML</button>
+          <button class="filter-btn" data-filter="other">Other</button>
+        </div>
+
+        <div id="projectGrid" class="mt-8 grid md:grid-cols-2 gap-6">
+
+          <!-- Project 1 : SkillBridge (featured) -->
+          <article class="project reveal glass glass-hover p-7 md:col-span-2 relative overflow-hidden" data-category="fullstack">
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl opacity-40" style="background: var(--glow1)" aria-hidden="true"></div>
+            <div class="relative grid md:grid-cols-[auto_1fr] gap-6 items-start">
+              <div class="icon-bubble !w-16 !h-16 !rounded-2xl"><i data-lucide="graduation-cap" class="w-8 h-8"></i></div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="pill !text-[.7rem] accent">★ Featured</span>
+                  <span class="pill !text-[.7rem]">Full Stack Development</span>
+                </div>
+                <h3 class="mt-3 text-2xl font-bold tracking-tight">SkillBridge – Placement Training Platform</h3>
+                <p class="mt-3 muted leading-relaxed">
+                  SkillBridge is a MERN-stack placement preparation platform designed to help students improve their programming, coding, and problem-solving abilities.
+                </p>
+                <p class="mt-2 muted leading-relaxed">
+                  The platform allows students to practice questions, submit answers, view their results, and track their performance to improve placement readiness.
+                </p>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  <span class="pill">MongoDB</span><span class="pill">Express.js</span><span class="pill">React.js</span><span class="pill">Node.js</span><span class="pill">JavaScript</span>
+                </div>
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <a href="https://github.com/ganeshghorpade779-source/Skill_bridge" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                    <i data-lucide="github" class="w-4 h-4"></i> View on GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 : Crop Yield -->
+          <article class="project reveal glass glass-hover p-7 flex flex-col" data-category="ai">
+            <div class="flex items-start justify-between gap-4">
+              <div class="icon-bubble"><i data-lucide="sprout" class="w-6 h-6"></i></div>
+              <span class="pill !text-[.7rem]">AI / Machine Learning</span>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight">AI-Powered Crop Yield Prediction and Optimization</h3>
+            <p class="mt-3 muted leading-relaxed text-[.95rem]">
+              An AI-powered agricultural application designed to predict crop yield using historical agricultural and environmental data.
+            </p>
+            <p class="mt-2 muted leading-relaxed text-[.95rem]">
+              The system analyzes crop, soil, and weather-related information using machine learning models to support crop yield prediction and agricultural recommendations.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">Scikit-learn</span><span class="pill">XGBoost</span><span class="pill">Gradio</span><span class="pill">Machine Learning</span>
+            </div>
+            <div class="mt-auto pt-6 flex flex-wrap gap-3">
+              <span class="btn btn-ghost btn-sm" aria-disabled="true"><i data-lucide="github" class="w-4 h-4"></i> Link to be added</span>
+            </div>
+          </article>
+
+          <!-- Project 3 : Paws and Claws -->
+          <article class="project reveal glass glass-hover p-7 flex flex-col" data-category="web">
+            <div class="flex items-start justify-between gap-4">
+              <div class="icon-bubble"><i data-lucide="paw-print" class="w-6 h-6"></i></div>
+              <span class="pill !text-[.7rem]">Web Development</span>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight">Paws and Claws – Pet Website</h3>
+            <p class="mt-3 muted leading-relaxed text-[.95rem]">
+              A responsive pet-focused website developed to provide a structured and user-friendly web experience.
+            </p>
+            <p class="mt-2 muted leading-relaxed text-[.95rem]">
+              Built using HTML, CSS, and JavaScript, this project demonstrates frontend development skills, responsive layouts, and basic JavaScript interactions.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span>
+            </div>
+            <div class="mt-auto pt-6 flex flex-wrap gap-3">
+              <span class="btn btn-ghost btn-sm" aria-disabled="true"><i data-lucide="github" class="w-4 h-4"></i> Link to be added</span>
+            </div>
+          </article>
+
+          <!-- Project 4 : Agriculture Management System -->
+          <article class="project reveal glass glass-hover p-7 flex flex-col md:col-span-2" data-category="other">
+            <div class="flex items-start justify-between gap-4">
+              <div class="icon-bubble"><i data-lucide="tractor" class="w-6 h-6"></i></div>
+              <span class="pill !text-[.7rem]">Software Development</span>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight">Agriculture Management System</h3>
+            <p class="mt-3 muted leading-relaxed text-[.95rem] max-w-3xl">
+              A C++-based agriculture management application designed to organize useful farming-related information.
+            </p>
+            <p class="mt-2 muted leading-relaxed text-[.95rem] max-w-3xl">
+              The application covers crops, fertilizers, agricultural medicines, irrigation, and market values while demonstrating programming fundamentals and logical problem-solving.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="pill">C++</span><span class="pill">Object-Oriented Programming</span><span class="pill">Functions</span><span class="pill">Conditional Statements</span><span class="pill">Data Handling</span>
+            </div>
+            <div class="mt-auto pt-6 flex flex-wrap gap-3">
+              <span class="btn btn-ghost btn-sm" aria-disabled="true"><i data-lucide="github" class="w-4 h-4"></i> Link to be added</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal max-w-2xl">
+          <p class="eyebrow">// toolbox</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Technical <span class="gradient-text">Skills</span></h2>
+          <p class="mt-3 muted">Technologies and concepts I work with and keep learning.</p>
+        </div>
+
+        <div class="mt-10 grid sm:grid-cols-2 gap-6">
+          <div class="reveal glass glass-hover p-7">
+            <div class="flex items-center gap-3"><div class="icon-bubble"><i data-lucide="code-2" class="w-6 h-6"></i></div><h3 class="text-lg font-semibold">Programming Languages</h3></div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="pill">Python</span><span class="pill">C</span><span class="pill">C++</span><span class="pill">Java</span><span class="pill">JavaScript</span><span class="pill">SQL</span>
+            </div>
+          </div>
+
+          <div class="reveal glass glass-hover p-7" style="transition-delay:.05s">
+            <div class="flex items-center gap-3"><div class="icon-bubble"><i data-lucide="globe" class="w-6 h-6"></i></div><h3 class="text-lg font-semibold">Web Development</h3></div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span><span class="pill">PHP</span><span class="pill">React.js (Basic)</span><span class="pill">Node.js</span><span class="pill">Express.js (Basic)</span>
+            </div>
+          </div>
+
+          <div class="reveal glass glass-hover p-7" style="transition-delay:.1s">
+            <div class="flex items-center gap-3"><div class="icon-bubble"><i data-lucide="database" class="w-6 h-6"></i></div><h3 class="text-lg font-semibold">Database, Data &amp; Machine Learning</h3></div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="pill">MySQL</span><span class="pill">MongoDB (Basic)</span><span class="pill">DBMS</span><span class="pill">CRUD Operations</span><span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">Scikit-learn</span><span class="pill">XGBoost</span><span class="pill">Gradio</span><span class="pill">Power BI</span>
+            </div>
+          </div>
+
+          <div class="reveal glass glass-hover p-7" style="transition-delay:.15s">
+            <div class="flex items-center gap-3"><div class="icon-bubble"><i data-lucide="wrench" class="w-6 h-6"></i></div><h3 class="text-lg font-semibold">Tools &amp; Concepts</h3></div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="pill">VS Code</span><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">Jupyter Notebook</span><span class="pill">Object-Oriented Programming</span><span class="pill">Data Structures and Algorithms (Basic)</span><span class="pill">Responsive Web Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="py-24 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="reveal max-w-2xl">
+          <p class="eyebrow">// experience</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Professional <span class="gradient-text">Experience</span></h2>
+        </div>
+
+        <div class="timeline mt-10">
+          <article class="tl-item reveal glass glass-hover p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-xl font-bold tracking-tight">Startup Team Member / Technology Contributor</h3>
+                <p class="mt-1 accent font-medium">Cractor.com <span class="muted font-normal">· Agriculture Technology</span></p>
+              </div>
+              <span class="pill accent inline-flex items-center gap-2"><span class="live-dot"></span> Current</span>
+            </div>
+            <p class="mt-4 muted leading-relaxed">
+              Currently working with Cractor.com, an agriculture-focused startup that aims to connect farmers with agricultural workers and provide useful, up-to-date farming knowledge.
+            </p>
+            <p class="mt-2 muted leading-relaxed">
+              The platform focuses on supporting farmers, improving access to agricultural workers, and encouraging younger generations to participate in agriculture.
+            </p>
+            <ul class="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
+              <li class="flex gap-3 items-start"><i data-lucide="rocket" class="w-4 h-4 mt-0.5 accent shrink-0"></i> Working in an agriculture-focused startup environment.</li>
+              <li class="flex gap-3 items-start"><i data-lucide="wheat" class="w-4 h-4 mt-0.5 accent shrink-0"></i> Understanding real-world agricultural challenges.</li>
+              <li class="flex gap-3 items-start"><i data-lucide="lightbulb" class="w-4 h-4 mt-0.5 accent shrink-0"></i> Exploring technology-driven solutions for farming.</li>
+              <li class="flex gap-3 items-start"><i data-lucide="users" class="w-4 h-4 mt-0.5 accent shrink-0"></i> Contributing to a platform focused on farmers and agricultural workers.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section id="education" class="py-24 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="reveal max-w-2xl">
+          <p class="eyebrow">// education</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Educational <span class="gradient-text">Background</span></h2>
+        </div>
+
+        <div class="timeline mt-10 space-y-6">
+          <article class="tl-item reveal glass glass-hover p-7">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span class="pill !text-[.7rem] accent">Bachelor's Degree</span>
+                <h3 class="mt-3 text-xl font-bold tracking-tight">Bachelor of Science in Information Technology (B.Sc. IT)</h3>
+                <p class="mt-1 muted">Vidyalankar School of Information Technology (VSIT)</p>
+                <p class="muted">University of Mumbai</p>
+              </div>
+              <div class="text-right">
+                <p class="font-mono text-sm accent">2024 – Present</p>
+                <p class="text-xs muted mt-1">Expected Graduation: 2027</p>
+              </div>
+            </div>
+            <div class="mt-5 inline-flex items-center gap-3 glass !rounded-xl px-4 py-3">
+              <i data-lucide="award" class="w-5 h-5 accent"></i>
+              <span class="text-sm muted">CGPA</span>
+              <span class="text-xl font-bold gradient-text">8.00</span>
+            </div>
+            <div class="mt-6">
+              <p class="font-mono text-xs muted uppercase tracking-wider">Relevant Coursework</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="pill">Software Development</span><span class="pill">Database Management Systems</span><span class="pill">Data Structures and Algorithms</span><span class="pill">Object-Oriented Programming</span><span class="pill">Computer Networking</span><span class="pill">Business Communication</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tl-item reveal glass glass-hover p-7">
+            <span class="pill !text-[.7rem] accent">Higher Secondary</span>
+            <h3 class="mt-3 text-lg font-bold">Higher Secondary Certificate (12th)</h3>
+            <p class="muted mt-1">Maharashtra State Board</p>
+            <p class="mt-3 font-mono text-sm"><span class="muted">Percentage:</span> <span class="accent font-semibold">50.00%</span></p>
+          </article>
+
+          <article class="tl-item reveal glass glass-hover p-7">
+            <span class="pill !text-[.7rem] accent">Secondary</span>
+            <h3 class="mt-3 text-lg font-bold">Secondary School Certificate (10th)</h3>
+            <p class="muted mt-1">Maharashtra State Board</p>
+            <p class="mt-3 font-mono text-sm"><span class="muted">Percentage:</span> <span class="accent font-semibold">75.60%</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section id="certifications" class="py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal max-w-2xl">
+          <p class="eyebrow">// credentials</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight"><span class="gradient-text">Certifications</span></h2>
+        </div>
+
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="reveal glass glass-hover p-6">
+            <div class="icon-bubble"><i data-lucide="badge-check" class="w-6 h-6"></i></div>
+            <h3 class="mt-4 font-semibold">Python Programming Certification</h3>
+          </div>
+          <div class="reveal glass glass-hover p-6" style="transition-delay:.05s">
+            <div class="icon-bubble"><i data-lucide="badge-check" class="w-6 h-6"></i></div>
+            <h3 class="mt-4 font-semibold">C++ Programming Certification</h3>
+          </div>
+          <div class="reveal glass glass-hover p-6" style="transition-delay:.1s">
+            <div class="icon-bubble"><i data-lucide="award" class="w-6 h-6"></i></div>
+            <h3 class="mt-4 font-semibold">C++ Certification</h3>
+            <p class="text-sm accent mt-1">IIT Bombay</p>
+          </div>
+          <div class="reveal glass glass-hover p-6" style="transition-delay:.15s">
+            <div class="icon-bubble"><i data-lucide="keyboard" class="w-6 h-6"></i></div>
+            <h3 class="mt-4 font-semibold">Typing Certification</h3>
+            <p class="text-sm accent mt-1">30 WPM</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STRENGTHS & LANGUAGES ============ -->
+    <section id="strengths" class="py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+        <div class="reveal glass glass-hover p-7">
+          <div class="flex items-center gap-3"><div class="icon-bubble"><i data-lucide="zap" class="w-6 h-6"></i></div><h3 class="text-xl font-bold">Strengths</h3></div>
+          <ul class="mt-6 space-y-3">
+            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 accent"></i> Problem-solving</li>
+            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 accent"></i> Logical thinking</li>
+            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 accent"></i> Quick learning</li>
+            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 accent"></i> Teamwork</li>
+            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 accent"></i> Responsible task completion</li>
+          </ul>
+        </div>
+        <div class="reveal glass glass-hover p-7" style="transition-delay:.08s">
+          <div class="flex items-center gap-3"><div class="icon-bubble"><i data-lucide="languages" class="w-6 h-6"></i></div><h3 class="text-xl font-bold">Languages</h3></div>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <span class="pill !text-sm !px-5 !py-3">English</span>
+            <span class="pill !text-sm !px-5 !py-3">Hindi</span>
+            <span class="pill !text-sm !px-5 !py-3">Marathi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal glass p-7 sm:p-12 relative overflow-hidden">
+          <div class="absolute -top-28 -left-28 w-80 h-80 rounded-full blur-3xl opacity-40" style="background: var(--glow1)" aria-hidden="true"></div>
+          <div class="relative grid lg:grid-cols-2 gap-12">
+            <div>
+              <p class="eyebrow">// get in touch</p>
+              <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
+                Have an Idea? <span class="gradient-text">Let's Build Something Together.</span>
+              </h2>
+              <p class="mt-5 muted leading-relaxed">
+                I'm always interested in learning new technologies, collaborating on innovative projects, and exploring opportunities in software development.
+              </p>
+              <p class="mt-3 muted leading-relaxed">
+                Feel free to connect with me for professional opportunities, collaborations, or discussions.
+              </p>
+
+              <ul class="mt-8 space-y-4">
+                <li class="flex items-center gap-4">
+                  <span class="icon-bubble !w-11 !h-11"><i data-lucide="mail" class="w-5 h-5"></i></span>
+                  <div class="min-w-0">
+                    <p class="text-xs muted font-mono">Email</p>
+                    <a class="font-medium break-all hover:text-emerald-400" href="mailto:ghorpadeganesh584@gmail.com">ghorpadeganesh584@gmail.com</a>
+                  </div>
+                </li>
+                <li class="flex items-center gap-4">
+                  <span class="icon-bubble !w-11 !h-11"><i data-lucide="github" class="w-5 h-5"></i></span>
+                  <div class="min-w-0">
+                    <p class="text-xs muted font-mono">GitHub</p>
+                    <a class="font-medium break-all hover:text-emerald-400" href="https://github.com/ganeshghorpade779-source" target="_blank" rel="noopener noreferrer">github.com/ganeshghorpade779-source</a>
+                  </div>
+                </li>
+                <li class="flex items-center gap-4">
+                  <span class="icon-bubble !w-11 !h-11"><i data-lucide="linkedin" class="w-5 h-5"></i></span>
+                  <div class="min-w-0">
+                    <p class="text-xs muted font-mono">LinkedIn</p>
+                    <a class="font-medium break-all hover:text-emerald-400" href="https://www.linkedin.com/in/ganesh-ghorpade-193a7234a" target="_blank" rel="noopener noreferrer">linkedin.com/in/ganesh-ghorpade-193a7234a</a>
+                  </div>
+                </li>
+              </ul>
+
+              <button id="copyEmail" type="button" class="btn btn-ghost mt-8">
+                <i data-lucide="copy" class="w-4 h-4"></i> Copy Email
+              </button>
+            </div>
+
+            <!-- Contact form -->
+            <form id="contactForm" class="space-y-4" novalidate aria-label="Contact form">
+              <div>
+                <label for="cName" class="block text-sm font-medium mb-2">Full Name</label>
+                <input id="cName" name="name" type="text" class="field" placeholder="Your name" autocomplete="name" required />
+                <p class="err" id="errName" role="alert"></p>
+              </div>
+              <div>
+                <label for="cEmail" class="block text-sm font-medium mb-2">Email Address</label>
+                <input id="cEmail" name="email" type="email" class="field" placeholder="you@example.com" autocomplete="email" required />
+                <p class="err" id="errEmail" role="alert"></p>
+              </div>
+              <div>
+                <label for="cMsg" class="block text-sm font-medium mb-2">Message</label>
+                <textarea id="cMsg" name="message" rows="5" class="field resize-none" placeholder="How can I help you?" required></textarea>
+                <p class="err" id="errMsg" role="alert"></p>
+              </div>
+              <button type="submit" class="btn btn-primary w-full"><i data-lucide="send" class="w-4 h-4"></i> Send Message</button>
+              <p id="formStatus" class="text-sm min-h-[1.25rem]" role="status" aria-live="polite"></p>
+              <p class="text-xs muted leading-relaxed">
+                <strong>Note:</strong> this form opens your default email app with the message prepared (<code class="font-mono">mailto:</code>). Actual server-side email delivery requires backend or email-service integration (for example EmailJS, Formspree, or your own server).
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="px-4 sm:px-6 py-10" style="border-top: 1px solid var(--card-border);">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <p class="font-bold text-lg">Ganesh <span class="gradient-text">Ghorpade</span></p>
+        <p class="text-sm muted mt-1">Designed and Developed with Passion.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/ganeshghorpade779-source" target="_blank" rel="noopener noreferrer" class="btn btn-ghost !px-3" aria-label="GitHub">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/ganesh-ghorpade-193a7234a" target="_blank" rel="noopener noreferrer" class="btn btn-ghost !px-3" aria-label="LinkedIn">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        </a>
+        <a href="mailto:ghorpadeganesh584@gmail.com" class="btn btn-ghost !px-3" aria-label="Email"><i data-lucide="mail" class="w-5 h-5"></i></a>
+      </div>
+      <p class="text-xs muted">© <span id="year">2026</span> Ganesh Ramesh Ghorpade. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="toTop" class="btn btn-primary !p-0 !w-12 !h-12 !rounded-full fixed bottom-6 right-5 z-40" aria-label="Back to top">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"><i data-lucide="check-circle-2" class="w-4 h-4 accent"></i><span id="toastMsg">Email copied successfully!</span></div>
+
+  <!-- Full-page scroll-driven portrait background -->
+  <script>
+    (function () {
+      'use strict';
+      var FRAME_COUNT = 241;
+      var FRAME_PATH = './Man_performing_subtle_movements_920ea773-jpg-frames/ezgif-frame-';
+      var MAX_CACHE = 14;
+      var MAX_PENDING = 8;
+      var PRELOAD_AHEAD = 5;
+      var canvas = document.getElementById('scrollAnimation');
+      var context = canvas.getContext('2d');
+      var frames = new Map();
+      var pending = new Set();
+      var targetFrame = 1;
+      var displayedFrame = 0;
+      var updateScheduled = false;
+
+      if (!context) {
+        console.error('Unable to create the scroll animation canvas.');
+        return;
+      }
+
+      function drawFrame(frame) {
+        var image = frames.get(frame);
+        if (!image) return;
+
+        var scale = Math.min(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
+        var width = image.naturalWidth * scale;
+        var height = image.naturalHeight * scale;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+        displayedFrame = frame;
+      }
+
+      function trimCache() {
+        var firstToKeep = Math.max(1, targetFrame - 6);
+        var lastToKeep = Math.min(FRAME_COUNT, targetFrame + 6);
+        frames.forEach(function (image, frame) {
+          if ((frame < firstToKeep || frame > lastToKeep) && frame !== displayedFrame) {
+            frames.delete(frame);
+          }
+        });
+
+        if (frames.size > MAX_CACHE) {
+          var candidates = Array.from(frames.keys())
+            .filter(function (frame) { return frame !== displayedFrame && frame !== targetFrame; })
+            .sort(function (a, b) { return Math.abs(b - targetFrame) - Math.abs(a - targetFrame); });
+          while (frames.size > MAX_CACHE && candidates.length) {
+            frames.delete(candidates.shift());
+          }
+        }
+      }
+
+      function loadFrame(frame) {
+        if (frame < 1 || frame > FRAME_COUNT || frames.has(frame) || pending.has(frame) || pending.size >= MAX_PENDING) {
+          return;
+        }
+
+        pending.add(frame);
+        var image = new Image();
+        image.decoding = 'async';
+        image.onload = function () {
+          image.decode().then(function () {
+            pending.delete(frame);
+            frames.set(frame, image);
+            if (frame === targetFrame || frame === displayedFrame) drawFrame(frame);
+            trimCache();
+            if (!frames.has(targetFrame)) loadFrame(targetFrame);
+            preloadNeighbors();
+          }, function (error) {
+            pending.delete(frame);
+            console.error('Unable to decode animation frame ' + frame + ': ' + FRAME_PATH + String(frame).padStart(3, '0') + '.jpg', error);
+          });
+        };
+        image.onerror = function () {
+          pending.delete(frame);
+          console.error('Unable to load animation frame ' + frame + ': ' + FRAME_PATH + String(frame).padStart(3, '0') + '.jpg');
+        };
+        image.src = FRAME_PATH + String(frame).padStart(3, '0') + '.jpg';
+      }
+
+      function preloadNeighbors() {
+        var direction = targetFrame >= (displayedFrame || 1) ? 1 : -1;
+        for (var offset = 1; offset <= PRELOAD_AHEAD; offset += 1) {
+          loadFrame(targetFrame + offset * direction);
+        }
+      }
+
+      function updateFrame() {
+        var scrollableDistance = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = scrollableDistance <= 0
+          ? 0
+          : Math.max(0, Math.min(1, window.scrollY / scrollableDistance));
+        targetFrame = Math.round(progress * (FRAME_COUNT - 1)) + 1;
+
+        if (frames.has(targetFrame)) {
+          drawFrame(targetFrame);
+        } else {
+          loadFrame(targetFrame);
+        }
+        preloadNeighbors();
+        trimCache();
+      }
+
+      function scheduleUpdate() {
+        if (updateScheduled) return;
+        updateScheduled = true;
+        window.requestAnimationFrame(function () {
+          updateScheduled = false;
+          updateFrame();
+        });
+      }
+
+      function resizeCanvas() {
+        var pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(window.innerWidth * pixelRatio);
+        canvas.height = Math.round(window.innerHeight * pixelRatio);
+        if (frames.has(displayedFrame)) drawFrame(displayedFrame);
+        scheduleUpdate();
+      }
+
+      for (var frame = 1; frame <= 8; frame += 1) loadFrame(frame);
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      resizeCanvas();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+      var EMAIL = 'ghorpadeganesh584@gmail.com';
+      var $ = function (s, c) { return (c || document).querySelector(s); };
+      var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+      /* Render Lucide icons (guarded in case the CDN is blocked) */
+      function icons() { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); }
+      icons();
+
+      /* ---------- Theme toggle (saved in localStorage) ---------- */
+      var root = document.documentElement;
+      $('#themeToggle').addEventListener('click', function () {
+        var dark = root.classList.toggle('dark');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#09090b' : '#f8fafc');
+      });
+
+      /* ---------- Mobile menu ---------- */
+      var menuBtn = $('#menuBtn'), menu = $('#mobileMenu');
+      function setMenu(open) {
+        menu.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menuBtn.innerHTML = '<i data-lucide="' + (open ? 'x' : 'menu') + '" class="w-5 h-5"></i>';
+        icons();
+      }
+      menuBtn.addEventListener('click', function () { setMenu(menu.classList.contains('hidden')); });
+      /* Auto-close after clicking a link */
+      $$('.mobile-link').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+      window.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+      /* ---------- Active nav highlighting + back-to-top ---------- */
+      var sections = ['home', 'projects', 'skills', 'experience', 'education', 'contact'];
+      var links = $$('.nav-link');
+      var toTop = $('#toTop');
+      function onScroll() {
+        var y = window.scrollY + 140, current = 'home';
+        sections.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && el.offsetTop <= y) current = id;
+        });
+        /* certifications/strengths belong visually to "education" until contact */
+        links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        toTop.classList.toggle('show', window.scrollY > 500);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      /* ---------- Scroll reveal ---------- */
+      var items = $$('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); } });
+        }, { threshold: 0.08 });
+        items.forEach(function (el) { io.observe(el); });
+      } else { items.forEach(function (el) { el.classList.add('show'); }); }
+
+      /* ---------- Project filtering ---------- */
+      var filterBtns = $$('.filter-btn'), cards = $$('.project');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          cards.forEach(function (c) {
+            var match = f === 'all' || c.getAttribute('data-category') === f;
+            c.classList.toggle('hidden-card', !match);
+            if (match) c.classList.add('show');
+          });
+        });
+      });
+
+      /* ---------- Toast ---------- */
+      var toast = $('#toast'), toastTimer;
+      function showToast(msg) {
+        $('#toastMsg').textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+      }
+
+      /* ---------- Copy email (with fallback) ---------- */
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+      $('#copyEmail').addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(EMAIL).then(
+            function () { showToast('Email copied successfully!'); },
+            function () { showToast(fallbackCopy(EMAIL) ? 'Email copied successfully!' : 'Could not copy. Please copy manually.'); }
+          );
+        } else {
+          showToast(fallbackCopy(EMAIL) ? 'Email copied successfully!' : 'Could not copy. Please copy manually.');
+        }
+      });
+
+      /* ---------- Contact form: validation + mailto ---------- */
+      var form = $('#contactForm'), status = $('#formStatus');
+      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      function setErr(inputId, errId, msg) {
+        $('#' + errId).textContent = msg || '';
+        $('#' + inputId).classList.toggle('invalid', !!msg);
+        return !msg;
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = $('#cName').value.trim(), email = $('#cEmail').value.trim(), msg = $('#cMsg').value.trim();
+        var ok = true;
+        ok = setErr('cName', 'errName', name ? '' : 'Please enter your name.') && ok;
+        ok = setErr('cEmail', 'errEmail', !email ? 'Please enter your email.' : (emailRe.test(email) ? '' : 'Please enter a valid email address.')) && ok;
+        ok = setErr('cMsg', 'errMsg', msg ? '' : 'Please write a message.') && ok;
+        if (!ok) {
+          status.style.color = '#f87171';
+          status.textContent = 'Please fix the highlighted fields.';
+          return;
+        }
+        var subject = 'Portfolio Contact from ' + name;
+        var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + msg;
+        window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        status.style.color = 'var(--accent)';
+        status.textContent = 'Opening your email app with the message ready to send…';
+        showToast('Email draft opened!');
+      });
+      $$('.field', form).forEach(function (f) {
+        f.addEventListener('input', function () {
+          f.classList.remove('invalid');
+          var err = f.parentElement.querySelector('.err'); if (err) err.textContent = '';
+        });
+      });
+
+      /* ---------- Auto copyright year ---------- */
+      $('#year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
